@@ -14,8 +14,8 @@ A Concrete Syntax Tree (CST) parser and serializer library for Python
    :target: https://libcst.readthedocs.io/en/latest/
    :alt: Documentation
 
-.. |ci-badge| image:: https://github.com/Instagram/LibCST/actions/workflows/build.yml/badge.svg
-   :target: https://github.com/Instagram/LibCST/actions/workflows/build.yml?query=branch%3Amain
+.. |ci-badge| image:: https://github.com/Instagram/LibCST/actions/workflows/ci.yml/badge.svg
+   :target: https://github.com/Instagram/LibCST/actions/workflows/ci.yml?query=branch%3Amain
    :alt: Github Actions
 
 .. |pypi-badge| image:: https://img.shields.io/pypi/v/libcst.svg
@@ -38,8 +38,9 @@ A Concrete Syntax Tree (CST) parser and serializer library for Python
 .. intro-start
 
 LibCST parses Python 3.0 -> 3.15 source code as a CST tree that keeps
-all formatting details (comments, whitespaces, parentheses, etc). It's useful for
-building automated refactoring (codemod) applications and linters.
+all formatting details (comments, whitespaces, parentheses, etc), using
+`Ruff's parser <https://github.com/astral-sh/ruff>`_ in a native Rust extension.
+It's useful for building automated refactoring (codemod) applications and linters.
 
 .. intro-end
 
@@ -136,9 +137,9 @@ packaging tools. We recommend installing the latest stable release from
     pip install libcst
 
 For parsing, LibCST ships with a native extension, so releases are distributed as binary
-wheels as well as the source code. If a binary wheel is not available for your system
-(Linux/Windows x86/x64 and Mac x64/arm are covered), you'll need a recent
-`Rust toolchain <https://rustup.rs>`_ for installing.
+wheels as well as the source code. Wheels cover Linux x86_64 and ARM64 (glibc and musl),
+macOS ARM64, and Windows x86_64 and ARM64. If a binary wheel is not available for your
+system, you'll need a `Rust toolchain <https://rustup.rs>`_ (1.97 or newer) for installing.
 
 Further Reading
 ---------------
@@ -154,10 +155,9 @@ Building
 ~~~~~~~~
 
 In order to build LibCST, which includes a native parser module, you
-will need to have the Rust build tool ``cargo`` on your path. You can
-usually install ``cargo`` using your system package manager, but the
-most popular way to install cargo is using
-`rustup <https://rustup.rs/>`_.
+will need Rust 1.97 or newer, with the Rust build tool ``cargo`` on your
+path. System package managers often ship an older Rust than that, so the
+recommended way to install it is using `rustup <https://rustup.rs/>`_.
 
 To build just the native parser, do the following from the ``native``
 directory:
@@ -195,7 +195,7 @@ To generate documents, do the following in the root:
 Future
 ======
 
-- Advanced full repository facts providers like fully qualified name and call graph.
+- Advanced full repository facts providers like call graph.
 
 License
 =======
@@ -215,7 +215,8 @@ Privacy Policy and Terms of Use
 Acknowledgements
 ================
 
+- Astral and the Ruff contributors for Ruff's Python parser and lexer, which LibCST's native parser is built on.
 - Guido van Rossum for creating the parser generator pgen2 (originally used in lib2to3 and forked into parso).
-- David Halter for parso which provides the parser and tokenizer that LibCST sits on top of.
+- David Halter for parso, which provided the parser and tokenizer that LibCST originally sat on top of.
 - Zac Hatfield-Dodds for hypothesis integration which continues to help us find bugs.
 - Zach Hammer improved type annotation for Mypy compatibility.

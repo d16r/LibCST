@@ -1,22 +1,27 @@
 # libcst/native
 
-A native extension to enable parsing of new Python grammar in LibCST.
+LibCST's parser, built on [Ruff's](https://github.com/astral-sh/ruff) Python parser
+and lexer.
 
 The extension is written in Rust, and exposed to Python using [PyO3](https://pyo3.rs/).
-This is packaged together with libcst, and can be imported from `libcst.native`. By default
-the LibCST APIs use this module for all parsing.
+This is packaged together with libcst, and can be imported from `libcst.native`. The
+LibCST APIs use this module for all parsing; there is no pure-Python parser to fall
+back to.
 
-Later on, the parser library might be packaged separately as 
-[a Rust crate](https://crates.io). Pull requests towards this are much appreciated.
+The parser library is also published separately as the
+[`libcst`](https://crates.io/crates/libcst) and
+[`libcst_derive`](https://crates.io/crates/libcst_derive) Rust crates. Building it
+needs Rust 1.97 or newer.
 
 ## Goals
 
 1. Track CPython's grammar as closely as possible with Ruff's parser, to reduce
    maintenance burden.
-2. Feature-parity with the pure-python LibCST parser: the API should be easy to use from
-   Python, support parsing with a target version, bytes and strings as inputs, etc.
-3. [future] Performance. The aspirational goal is to be within 2x CPython performance,
-   which would enable LibCST to be used in interactive use cases (think IDEs).
+2. Keep LibCST's CST, whitespace handling and codegen unchanged, with an API that is
+   easy to use from Python and from Rust. Bytes are decoded by the Python wrapper, as
+   described below; there is no target-version support, so the parser always uses the
+   newest grammar Ruff knows.
+3. Performance, so LibCST can be used in interactive use cases (think IDEs).
 4. [future] Error recovery. The parser should be able to handle partially complete
    documents, returning a CST for the syntactically correct parts, and a list of errors
    found.
@@ -139,7 +144,7 @@ cargo test
 These include unit tests, roundtrip tests, and a parity test that checks the CST
 against the last PEG-based release.
 
-Additionally, some benchmarks can be run on x86-based architectures using `cargo bench`.
+Additionally, some benchmarks can be run using `cargo bench`.
 
 ### Code Formatting
 

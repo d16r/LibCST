@@ -6,17 +6,23 @@ sphinx:
 formats: all
 
 build:
-  os: ubuntu-20.04
+  os: ubuntu-24.04
   tools:
-    python: "3"
-    rust: "1.70"
+    python: "3.10"
+    rust: "latest"
   apt_packages:
     - graphviz
+  jobs:
+    pre_install:
+      # The newest Rust Read the Docs offers is older than the 1.97 the
+      # native parser needs, so install current stable on top of it.
+      - rustup toolchain install stable --profile minimal
+      - rustup default stable
+      - rustc --version
 
 python:
-   install:
-      - method: pip
-        path: .
-        extra_requirements:
-          - dev
-
+  install:
+    - method: uv
+      command: sync
+      groups:
+        - docs
